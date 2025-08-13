@@ -1,0 +1,87 @@
+{
+  "max_retries": 3,
+  "retry_delay": 5,
+  "platforms": {
+    "example_web": {
+      "type": "web",
+      "url": "https://example.com/checkin",
+      "schedule_type": "daily",
+      "time_range": {
+        "start": "09:00",
+        "end": "10:00"
+      },
+      "credentials": {
+        "username": "your_username",
+        "password": "your_password"
+      },
+      "selectors": {
+        "login": {
+          "username_field": "#username",
+          "password_field": "#password",
+          "submit_button": "#login-button"
+        },
+        "checkin_button": "#checkin-button",
+        "success_indicator": ".success-message"
+      },
+      "options": {
+        "headless": true,
+        "page_load_delay": 3,
+        "login_delay": 5,
+        "element_timeout": 10,
+        "verification_timeout": 10,
+        "action_delay": 3
+      }
+    },
+    "example_app": {
+      "type": "app",
+      "package_name": "com.example.checkin",
+      "activity_name": "com.example.checkin.MainActivity",
+      "schedule_type": "daily",
+      "time_range": {
+        "start": "08:00",
+        "end": "09:00"
+      },
+      "tap_coordinates": [
+        {"x": 500, "y": 800, "delay": 2},
+        {"x": 300, "y": 1000, "delay": 1}
+      ],
+      "swipe_actions": [
+        {
+          "start_x": 500,
+          "start_y": 1500,
+          "end_x": 500,
+          "end_y": 500,
+          "duration": 300,
+          "delay": 1
+        }
+      ],
+      "options": {
+        "verification_method": "screenshot",
+        "app_load_delay": 5
+      }
+    },
+    "work_attendance": {
+      "type": "web",
+      "url": "https://company-portal.example.com/attendance",
+      "schedule_type": "weekday",
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "time": "08:45",
+      "credentials": {
+        "username": "employee_id",
+        "password": "employee_password"
+      },
+      "selectors": {
+        "login": {
+          "username_field": "#employeeId",
+          "password_field": "#password",
+          "submit_button": ".login-btn"
+        },
+        "checkin_button": ".clock-in-btn",
+        "success_indicator": ".success-toast"
+      },
+      "options": {
+        "headless": true
+      }
+    }
+  }
+}
